@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD-SHOP | Boutique Prestige - Le Plateau, Abidjan</title>
+
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icônes FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. VARIABLES & CONFIGURATION GLOBALE (THÈME JAUNE DORÉ & NOIR PRESTIGE)
+           ========================================================================== */
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F7E08B;
+            --gold-dark: #AA8215;
+            --gold-gradient: linear-gradient(135deg, #AA8215 0%, #D4AF37 45%, #F9E596 70%, #B88E14 100%);
+            --gold-glow: rgba(212, 175, 55, 0.35);
+
+            --bg-dark: #0A0A0C;
+            --bg-card: #131316;
+            --bg-card-hover: #1A1A1F;
+            --bg-glass: rgba(15, 15, 18, 0.82);
+
+            --text-main: #F8F8FA;
+            --text-muted: #A1A1AA;
+            --border-gold: rgba(212, 175, 55, 0.25);
+
+            --whatsapp: #25D366;
+            --whatsapp-dark: #1DA851;
+
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+
+            --transition-smooth: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Personnalisation de la barre de défilement */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-primary);
+        }
+
+        /* ==========================================================================
+           2. PRÉCHARGEUR & BARRE DE PROGRESSION DE SCROLL
+           ========================================================================== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #070708;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-ring {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: var(--gold-primary);
+            border-right-color: var(--gold-light);
+            animation: spin 1.1s linear infinite;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px var(--gold-glow);
+        }
+
+        .loader-ring::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-bottom-color: var(--gold-primary);
+            animation: spinReverse 1.6s linear infinite;
+        }
+
+        .loader-logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.1rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .loader-text {
+            margin-top: 18px;
+            font-size: 0.78rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            animation: pulseText 1.5s infinite;
+        }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--gold-gradient);
+            z-index: 2000;
+            box-shadow: 0 0 12px var(--gold-primary);
+            transition: width 0.1s ease-out;
+        }
+
+        /* ==========================================================================
+           3. KEYFRAMES D'ANIMATIONS
+           ========================================================================== */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spinReverse {
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes pulseText {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(1.5deg);
+            }
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(212, 175, 55, 0);
+            }
+        }
+
+        @keyframes whatsappPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+            }
+
+            70% {
+                box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Classes d'animation au scroll (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.reveal-left {
+            transform: translateX(-50px);
+        }
+
+        .reveal.reveal-right {
+            transform: translateX(50px);
+        }
+
+        .reveal.reveal-zoom {
+            transform: scale(0.9);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        /* Texte doré animé */
+        .gold-shimmer-text {
+            background: linear-gradient(90deg, #B88E14, #F9E596, #D4AF37, #FFF3B8, #B88E14);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4.5s linear infinite;
+        }
+
+        /* ==========================================================================
+           4. HEADER & NAVIGATION GLASSMORPHISM
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            padding: 12px 5%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--gold-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0A0A0C;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px var(--gold-glow);
+            transition: var(--transition-bounce);
+        }
+
+        .brand:hover .brand-emblem {
+            transform: rotate(-8deg) scale(1.08);
+        }
+
+        .brand-info h1 {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .brand-info span {
+            font-size: 0.7rem;
+            color: var(--gold-primary);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            position: relative;
+            padding: 6px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gold-gradient);
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-bounce);
+            font-size: 1.05rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--gold-glow);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--gold-primary);
+            color: #0A0A0C;
+            font-size: 0.72rem;
+            font-weight: 800;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-dark);
+            transition: transform 0.3s ease;
+        }
+
+        .cart-badge.bump {
+            transform: scale(1.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        /* ==========================================================================
+           5. SECTION HERO AVEC PARTICULES DORÉES & PARALLAXE
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            padding: 130px 5% 80px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 75% 35%, rgba(212, 175, 55, 0.14) 0%, rgba(10, 10, 12, 0.98) 60%);
+        }
+
+        #gold-particles {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-container {
+            max-width: 1340px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .location-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            animation: pulseGlow 3s infinite;
+        }
+
+        .location-pill i {
+            color: var(--gold-primary);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 4.8vw, 4.3rem);
+            font-weight: 800;
+            line-height: 1.12;
+            margin-bottom: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1.08rem;
+            line-height: 1.75;
+            max-width: 580px;
+            margin-bottom: 36px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+            border: none;
+            padding: 15px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px var(--gold-glow);
+            transition: var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+        }
+
+        .btn-gold:hover::before {
+            left: 140%;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 35px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: var(--gold-light);
+            border: 1.5px solid var(--gold-primary);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(212, 175, 55, 0.14);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 36px;
+            padding-top: 26px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item h3 {
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Vitrine visuelle Hero */
+        .hero-showcase {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .showcase-frame {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 4/5;
+            border-radius: 28px;
+            padding: 14px;
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.35), rgba(20, 20, 24, 0.4));
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(212, 175, 55, 0.15);
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .showcase-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: #141418;
+        }
+
+        .showcase-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .showcase-frame:hover .showcase-inner img {
+            transform: scale(1.06);
+        }
+
+        .floating-badge-card {
+            position: absolute;
+            bottom: 24px;
+            left: -24px;
+            background: rgba(15, 15, 19, 0.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--gold-primary);
+            padding: 14px 20px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            animation: floatSlow 5s ease-in-out infinite reverse;
+        }
+
+        .floating-badge-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* ==========================================================================
+           6. BANDEAU DÉFILANT INFINI (MARQUEE DORÉ)
+           ========================================================================== */
+        .gold-marquee {
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+            padding: 14px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.25);
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            animation: marqueeScroll 28s linear infinite;
+        }
+
+        .gold-marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* ==========================================================================
+           7. SECTION CATÉGORIES INTERACTIVES
+           ========================================================================== */
+        .section {
+            padding: 95px 5%;
+            max-width: 1380px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 54px;
+        }
+
+        .section-tag {
+            color: var(--gold-primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .section-line {
+            width: 80px;
+            height: 3px;
+            background: var(--gold-gradient);
+            margin: 0 auto;
+            border-radius: 3px;
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .cat-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+            padding: 26px 22px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cat-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .cat-card:hover,
+        .cat-card.active {
+            border-color: var(--gold-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .cat-card:hover::before,
+        .cat-card.active::before {
+            opacity: 1;
+        }
+
+        .cat-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition-bounce);
+        }
+
+        .cat-card:hover .cat-icon,
+        .cat-card.active .cat-icon {
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .cat-card h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .cat-card span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           8. BARRE DE FILTRES, RECHERCHE & TRI DU CATALOGUE
+           ========================================================================== */
+        .catalog-controls {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 22px;
+            padding: 20px 24px;
+            margin-bottom: 42px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-light);
+        }
+
+        .filter-btn.active {
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+            border-color: transparent;
+            box-shadow: 0 6px 18px var(--gold-glow);
+        }
+
+        .search-sort-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-input-wrap {
+            position: relative;
+        }
+
+        .search-input-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-primary);
+            font-size: 0.9rem;
+        }
+
+        .search-input-wrap input,
+        .sort-select {
+            background: #0D0D10;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-main);
+            padding: 11px 16px 11px 40px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .sort-select {
+            padding-left: 18px;
+            cursor: pointer;
+        }
+
+        .search-input-wrap input:focus,
+        .sort-select:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* ==========================================================================
+           9. GRILLE DE PRODUITS & CARTES 3D TILT ANIMÉES
+           ========================================================================== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.45s ease,
+                border-color 0.45s ease;
+            transform-style: preserve-3d;
+        }
+
+        .product-card:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Reflet doré au survol */
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 45%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(247, 224, 139, 0.14), transparent);
+            transform: rotate(25deg);
+            transition: left 0.75s ease;
+            pointer-events: none;
+        }
+
+        .product-card:hover::after {
+            left: 130%;
+        }
+
+        .product-img-box {
+            position: relative;
+            width: 100%;
+            height: 295px;
+            background: #FFFFFF;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .product-img-box.cover-mode {
+            padding: 0;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-img-box.cover-mode img {
+            object-fit: cover;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.09);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #0A0A0C;
+            color: var(--gold-light);
+            border: 1px solid var(--gold-primary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 50px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .quick-view-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(10, 10, 12, 0.85);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+
+        .product-card:hover .quick-view-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quick-view-btn:hover {
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+        }
+
+        .product-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+            background: linear-gradient(180deg, #131316 0%, #0E0E11 100%);
+        }
+
+        .product-cat-label {
+            font-size: 0.74rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .product-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .product-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .product-price {
+            font-family: var(--font-display);
+            font-size: 1.28rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .stock-tag {
+            font-size: 0.75rem;
+            color: #4ADE80;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-add-cart {
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 11px 12px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.83rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-add-cart:hover {
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+            transform: translateY(-2px);
+        }
+
+        .btn-wa-direct {
+            background: var(--whatsapp);
+            border: none;
+            color: #07190E;
+            padding: 11px 12px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.83rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-wa-direct:hover {
+            background: #2EE573;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+        }
+
+        /* ==========================================================================
+           10. SECTION ENGAGEMENTS & LOCALISATION (LE PLATEAU, ABIDJAN)
+           ========================================================================== */
+        .boutique-banner {
+            background: linear-gradient(135deg, #16161B 0%, #0D0D10 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 30px;
+            padding: 55px 45px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .boutique-banner::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 70%);
+            pointer-events: none;
+        }
+
+        .features-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 18px;
+            border-radius: 16px;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-box:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-4px);
+        }
+
+        .feature-box i {
+            color: var(--gold-primary);
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-box h4 {
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+
+        .feature-box p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .plateau-card {
+            background: #0A0A0C;
+            border: 1px solid var(--gold-primary);
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+        }
+
+        .plateau-icon-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: #0A0A0C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            margin: 0 auto 18px;
+            animation: pulseGlow 2.8s infinite;
+        }
+
+        /* ==========================================================================
+           11. TIROIR PANIER LATÉRAL (CART DRAWER) & COMMANDE WHATSAPP
+           ========================================================================== */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            background: #111115;
+            border-left: 1px solid var(--gold-primary);
+            z-index: 1600;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.9);
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 22px 24px;
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--gold-light);
+        }
+
+        .close-drawer {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-drawer:hover {
+            background: var(--gold-primary);
+            color: #0A0A0C;
+        }
+
+        .cart-items-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 14px;
+            align-items: center;
+            animation: fadeInItem 0.35s ease;
+        }
+
+        @keyframes fadeInItem {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cart-item img {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-info span {
+            color: var(--gold-primary);
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+            background: #1A1A20;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .qty-btn:hover {
+            background: var(--gold-primary);
+            color: #0A0A0C;
+        }
+
+        .drawer-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-gold);
+            background: #0B0B0E;
+        }
+
+        .customer-fields {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .customer-fields input {
+            width: 100%;
+            background: #15151A;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            outline: none;
+        }
+
+        .customer-fields input:focus {
+            border-color: var(--gold-primary);
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+        }
+
+        .cart-total-row strong {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: var(--gold-light);
+        }
+
+        .btn-checkout-wa {
+            width: 100%;
+            background: var(--whatsapp);
+            color: #051A0D;
+            border: none;
+            padding: 15px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition-bounce);
+        }
+
+        .btn-checkout-wa:hover {
+            background: #2CE671;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ==========================================================================
+           12. MODALE APERÇU RAPIDE (QUICK VIEW) & TOAST NOTIFICATION
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 1800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.35s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: #141418;
+            border: 1px solid var(--gold-primary);
+            border-radius: 26px;
+            max-width: 760px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            transform: scale(0.88);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .modal-backdrop.open .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-img {
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 340px;
+        }
+
+        .modal-img img {
+            width: 100%;
+            height: 100%;
+            max-height: 400px;
+            object-fit: contain;
+        }
+
+        .modal-content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Toast notification */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #121216;
+            border: 1px solid var(--gold-primary);
+            color: var(--text-main);
+            padding: 14px 26px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2500;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 20px var(--gold-glow);
+            opacity: 0;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Bouton WhatsApp Flottant */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--whatsapp);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            text-decoration: none;
+            z-index: 1200;
+            animation: whatsappPulse 2.4s infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.12) rotate(8deg);
+        }
+
+        /* ==========================================================================
+           13. FOOTER
+           ========================================================================== */
+        footer {
+            background: #070709;
+            border-top: 1px solid var(--border-gold);
+            padding: 65px 5% 30px;
+            margin-top: 70px;
+        }
+
+        .footer-grid {
+            max-width: 1340px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .footer-bottom {
+            max-width: 1340px;
+            margin: 24px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           14. RESPONSIVE DESIGN (MOBILE & TABLETTE)
+           ========================================================================== */
+        @media (max-width: 992px) {
+
+            .hero-container,
+            .boutique-banner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 32px;
+            }
+
+            .hero-cta-group,
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .floating-badge-card {
+                left: 10px;
+                bottom: 14px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background: rgba(11, 11, 14, 0.98);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                padding: 28px 0;
+                gap: 22px;
+                border-bottom: 1px solid var(--gold-primary);
+                transform: translateY(-140%);
+                transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            /* Modale produit : centrage et fermeture visibles sur mobile */
+            .modal-backdrop {
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .modal-box {
+                grid-template-columns: 1fr;
+                width: 100%;
+                max-width: 440px;
+                max-height: calc(100vh - 32px);
+                max-height: calc(100dvh - 32px);
+                margin: auto;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                border-radius: 20px;
+            }
+
+            #close-modal-btn {
+                position: sticky !important;
+                top: 10px;
+                right: auto !important;
+                float: right;
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                margin: 10px 10px -52px auto;
+                background: #0A0A0C !important;
+                color: #F9E596 !important;
+                border: 2px solid #D4AF37 !important;
+                border-radius: 50%;
+                font-size: 1.15rem;
+                line-height: 1;
+                opacity: 1 !important;
+                visibility: visible !important;
+                z-index: 30;
+                box-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            #close-modal-btn i {
+                display: block;
+                color: #F9E596 !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+            }
+
+            .modal-img {
+                min-height: 190px;
+                height: 220px;
+            }
+
+            .modal-img img {
+                max-height: 220px;
+            }
+
+            .modal-content {
+                padding: 26px 20px 22px;
+            }
+
+            .features-mini-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .boutique-banner {
+                padding: 34px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barre de progression de lecture dorée -->
+    <div id="scroll-progress"></div>
+
+    <!-- Préchargeur Prestige -->
+    <div id="preloader">
+        <div class="loader-ring">
+            <span class="loader-logo">JD</span>
+        </div>
+        <p class="loader-text">JD-SHOP • Abidjan Plateau</p>
+    </div>
+
+    <!-- ======================================================================
+         HEADER & NAVIGATION
+         ====================================================================== -->
+    <header id="navbar">
+        <a href="#accueil" class="brand">
+            <div class="brand-emblem">JD</div>
+            <div class="brand-info">
+                <h1>JD-SHOP</h1>
+                <span>Le Plateau • Abidjan</span>
+            </div>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#categories">Univers</a></li>
+            <li><a href="#catalogue">Catalogue</a></li>
+            <li><a href="#boutique">Notre Boutique</a></li>
+            <li><a href="https://wa.me/22577522182" target="_blank">Contact WhatsApp</a></li>
+        </ul>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="open-cart-btn" aria-label="Ouvrir le panier">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+            <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         SECTION HERO AVEC PARTICULES & PARALLAXE
+         ====================================================================== -->
+    <section class="hero" id="accueil">
+        <canvas id="gold-particles"></canvas>
+
+        <div class="hero-container">
+            <div class="hero-content reveal reveal-left">
+                <div class="location-pill">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Commune du Plateau, Abidjan — Côte d'Ivoire</span>
+                </div>
+
+                <h1 class="hero-title">
+                    L'Élégance & le Raffinement chez <span class="gold-shimmer-text">JD-SHOP</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Découvrez notre sélection exclusive de parfums de caractère, boubous traditionnels revisités, soins
+                    corporels éclatants et accessoires de prestige au cœur des affaires d'Abidjan. Commandez en un clic
+                    via WhatsApp.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#catalogue" class="btn-gold">
+                        <span>Explorer la Collection</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/22577522182?text=Bonjour%20JD-SHOP%20Plateau%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%20articles."
+                        target="_blank" class="btn-outline-gold">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>+225 77 52 21 82</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="100">0</h3>
+                        <p>% Authentique</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24h</h3>
+                        <p>Livraison Abidjan</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Plateau</h3>
+                        <p>Boutique Physique</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-showcase reveal reveal-right">
+                <div class="showcase-frame" id="hero-tilt-card">
+                    <div class="showcase-inner">
+                        <img src="imagesprojet/imgeHero1.webp" alt="Parfum Intense Black - JD-SHOP">
+                    </div>
+                    <div class="floating-badge-card">
+                        <div class="floating-badge-icon">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div>
+                            <strong style="display:block; font-size:0.92rem; color:#F7E08B;">Édition Prestige</strong>
+                            <span style="font-size:0.78rem; color:#A1A1AA;">Disponible au Plateau</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         RUBAN DÉFILANT DORÉ
+         ====================================================================== -->
+    <div class="gold-marquee">
+        <div class="marquee-track">
+            <div class="marquee-item"><i class="fa-solid fa-sparkles"></i> JD-SHOP ABIDJAN • COMMUNE DU PLATEAU</div>
+            <div class="marquee-item"><i class="fa-brands fa-whatsapp"></i> COMMANDE RAPIDE WHATSAPP : +225 77 52 21 82
+            </div>
+            <div class="marquee-item"><i class="fa-solid fa-truck-fast"></i> LIVRAISON EXPRESS PARTOUT À ABIDJAN</div>
+            <div class="marquee-item"><i class="fa-solid fa-gem"></i> PARFUMS • BOUBOUS CHICS • SOINS • ACCESSOIRES
+            </div>
+            <!-- Duplication pour boucle infinie fluide -->
+            <div class="marquee-item"><i class="fa-solid fa-sparkles"></i> JD-SHOP ABIDJAN • COMMUNE DU PLATEAU</div>
+            <div class="marquee-item"><i class="fa-brands fa-whatsapp"></i> COMMANDE RAPIDE WHATSAPP : +225 77 52 21 82
+            </div>
+            <div class="marquee-item"><i class="fa-solid fa-truck-fast"></i> LIVRAISON EXPRESS PARTOUT À ABIDJAN</div>
+            <div class="marquee-item"><i class="fa-solid fa-gem"></i> PARFUMS • BOUBOUS CHICS • SOINS • ACCESSOIRES
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         SECTION CATÉGORIES
+         ====================================================================== -->
+    <section class="section" id="categories">
+        <div class="section-header reveal">
+            <span class="section-tag">Nos Univers</span>
+            <h2 class="section-title">Explorez par Catégorie</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="category-cards">
+            <div class="cat-card active reveal" data-cat-trigger="all">
+                <div class="cat-icon"><i class="fa-solid fa-border-all"></i></div>
+                <h3>Toute la Boutique</h3>
+                <span>11 articles exclusifs</span>
+            </div>
+            <div class="cat-card reveal" data-cat-trigger="parfums">
+                <div class="cat-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                <h3>Parfumerie</h3>
+                <span>Eaux de parfum & Cologne</span>
+            </div>
+            <div class="cat-card reveal" data-cat-trigger="mode">
+                <div class="cat-icon"><i class="fa-solid fa-shirt"></i></div>
+                <h3>Mode & Boubous</h3>
+                <span>Tenues Bazin & Tie-Dye</span>
+            </div>
+            <div class="cat-card reveal" data-cat-trigger="soins">
+                <div class="cat-icon"><i class="fa-solid fa-spa"></i></div>
+                <h3>Soins & Beauté</h3>
+                <span>Gommages & soins corps</span>
+            </div>
+            <div class="cat-card reveal" data-cat-trigger="accessoires">
+                <div class="cat-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <h3>Accessoires</h3>
+                <span>Ceintures cuir homme</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION CATALOGUE AVEC FILTRES, TRI & RECHERCHE
+         ====================================================================== -->
+    <section class="section" id="catalogue" style="padding-top: 20px;">
+        <div class="section-header reveal">
+            <span class="section-tag">Collection JD-SHOP</span>
+            <h2 class="section-title">Nos Articles Disponibles</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <!-- Barre de Contrôle (Filtres + Recherche + Tri) -->
+        <div class="catalog-controls reveal">
+            <div class="filter-pills" id="filter-pills">
+                <button class="filter-btn active" data-filter="all">Tous (11)</button>
+                <button class="filter-btn" data-filter="parfums">Parfumerie (7)</button>
+                <button class="filter-btn" data-filter="mode">Mode & Boubous (2)</button>
+                <button class="filter-btn" data-filter="soins">Soins & Beauté (1)</button>
+                <button class="filter-btn" data-filter="accessoires">Accessoires (1)</button>
+            </div>
+
+            <div class="search-sort-box">
+                <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Rechercher un produit...">
+                </div>
+
+                <select class="sort-select" id="sort-select" aria-label="Trier les produits">
+                    <option value="featured">Trier : En vedette</option>
+                    <option value="price-asc">Prix : Croissant</option>
+                    <option value="price-desc">Prix : Décroissant</option>
+                    <option value="name-asc">Nom : A à Z</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Grille dynamique des produits -->
+        <div class="products-grid" id="products-grid">
+            <!-- Injecté par JavaScript -->
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION BOUTIQUE LE PLATEAU & GARANTIES
+         ====================================================================== -->
+    <section class="section" id="boutique">
+        <div class="boutique-banner reveal reveal-zoom">
+            <div>
+                <span class="section-tag">Votre Espace Shopping à Abidjan</span>
+                <h2 class="section-title" style="margin-bottom: 16px;">Pourquoi choisir <span
+                        class="gold-shimmer-text">JD-SHOP</span> ?</h2>
+                <p style="color: var(--text-muted); line-height: 1.7;">
+                    Située au cœur de la commune du <strong>Plateau à Abidjan</strong>, la boutique JD-SHOP vous
+                    garantit des articles authentiques soigneusement sélectionnés pour sublimer votre quotidien et votre
+                    élégance.
+                </p>
+
+                <div class="features-mini-grid">
+                    <div class="feature-box">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <h4>Commande WhatsApp Directe</h4>
+                        <p>Validation instantanée de votre panier au +225 77 52 21 82.</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fa-solid fa-motorcycle"></i>
+                        <h4>Livraison Rapide Abidjan</h4>
+                        <p>Expédition le jour même vers Cocody, Marcory, Yopougon, Koumassi...</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fa-solid fa-award"></i>
+                        <h4>Qualité Certifiée</h4>
+                        <p>Fragrances longue tenue et textiles artisanaux haut de gamme.</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <h4>Paiement à la Livraison</h4>
+                        <p>Payez en espèces ou Mobile Money (Wave, Orange, MTN) à réception.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plateau-card">
+                <div class="plateau-icon-circle">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <h3
+                    style="font-family: var(--font-display); font-size: 1.45rem; color: var(--gold-light); margin-bottom: 10px;">
+                    JD-SHOP PLATEAU
+                </h3>
+                <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 22px;">
+                    Commune du Plateau, Abidjan<br>
+                    Côte d'Ivoire<br>
+                    Ouvert du Lundi au Samedi : 08h30 - 19h30
+                </p>
+                <a href="https://wa.me/22577522182?text=Bonjour%20JD-SHOP%2C%20je%20voudrais%20la%20localisation%20exacte%20de%20la%20boutique%20au%20Plateau."
+                    target="_blank" class="btn-gold" style="width: 100%; justify-content: center;">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Discuter avec un Conseiller</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="brand" style="margin-bottom: 16px;">
+                    <div class="brand-emblem">JD</div>
+                    <div class="brand-info">
+                        <h1>JD-SHOP</h1>
+                        <span>Le Plateau • Abidjan</span>
+                    </div>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; max-width: 380px;">
+                    Votre destination référence pour la parfumerie, la mode africaine élégante, les soins corporels et
+                    les accessoires de style en Côte d'Ivoire.
+                </p>
+            </div>
+
+            <div>
+                <h4 style="font-family: var(--font-display); color: var(--gold-light); margin-bottom: 16px;">Navigation
+                </h4>
+                <ul style="list-style: none; display: grid; gap: 10px; font-size: 0.9rem;">
+                    <li><a href="#accueil" style="color: var(--text-muted); text-decoration: none;">Accueil</a></li>
+                    <li><a href="#categories" style="color: var(--text-muted); text-decoration: none;">Catégories</a>
+                    </li>
+                    <li><a href="#catalogue" style="color: var(--text-muted); text-decoration: none;">Catalogue
+                            Complet</a></li>
+                    <li><a href="#boutique" style="color: var(--text-muted); text-decoration: none;">Boutique Le
+                            Plateau</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="font-family: var(--font-display); color: var(--gold-light); margin-bottom: 16px;">Service
+                    Client</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">
+                    <i class="fa-solid fa-location-dot" style="color: var(--gold-primary); margin-right: 8px;"></i>
+                    Le Plateau, Abidjan, Côte d'Ivoire
+                </p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+                    <i class="fa-brands fa-whatsapp" style="color: var(--whatsapp); margin-right: 8px;"></i>
+                    +225 77 52 21 82
+                </p>
+                <a href="https://wa.me/22577522182" target="_blank" class="btn-outline-gold"
+                    style="padding: 10px 20px; font-size: 0.85rem;">
+                    Commander sur WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 JD-SHOP Abidjan Plateau. Tous droits réservés.</span>
+            <span>Paiement sécurisé à la livraison • Côte d'Ivoire 🇨🇮</span>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         PANIER LATÉRAL (CART DRAWER)
+         ====================================================================== -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-bag-shopping" style="margin-right: 10px;"></i>Votre Panier</h3>
+            <button class="close-drawer" id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="cart-items-container" id="cart-items-container">
+            <!-- Articles du panier injectés via JS -->
+        </div>
+
+        <div class="drawer-footer">
+            <div class="customer-fields">
+                <input type="text" id="client-name" placeholder="Votre nom complet (ex: Kouassi Jean)">
+                <input type="text" id="client-address" placeholder="Commune / Lieu de livraison (ex: Cocody Angré)">
+            </div>
+            <div class="cart-total-row">
+                <span>Total estimé :</span>
+                <strong id="cart-total-price">0 FCFA</strong>
+            </div>
+            <button class="btn-checkout-wa" id="checkout-whatsapp-btn">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i>
+                <span>Commander via WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ======================================================================
+         MODALE APERÇU RAPIDE PRODUIT
+         ====================================================================== -->
+    <div class="modal-backdrop" id="quick-view-modal">
+        <div class="modal-box">
+            <button class="close-drawer" id="close-modal-btn" type="button" aria-label="Fermer l'aperçu du produit"
+                style="position: absolute; top: 14px; right: 14px; z-index: 10;">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-img">
+                <img id="modal-product-img" src="" alt="">
+            </div>
+            <div class="modal-content">
+                <span class="product-cat-label" id="modal-product-cat"></span>
+                <h2 class="product-title" id="modal-product-title" style="font-size: 1.45rem; margin-bottom: 12px;">
+                </h2>
+                <p class="product-desc" id="modal-product-desc" style="font-size: 0.94rem;"></p>
+                <div class="product-price" id="modal-product-price" style="font-size: 1.6rem; margin-bottom: 22px;">
+                </div>
+                <div style="display: grid; gap: 12px;">
+                    <button class="btn-gold" id="modal-add-cart" style="justify-content: center;">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Ajouter au Panier</span>
+                    </button>
+                    <button class="btn-checkout-wa" id="modal-order-wa" style="border-radius: 50px; padding: 13px;">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Commander directement</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast">
+        <i class="fa-solid fa-circle-check" style="color: var(--gold-primary); font-size: 1.2rem;"></i>
+        <span id="toast-msg">Article ajouté au panier !</span>
+    </div>
+
+    <!-- Bouton WhatsApp Flottant -->
+    <a href="https://wa.me/22577522182?text=Bonjour%20JD-SHOP%20Plateau%2C%20je%20souhaite%20passer%20une%20commande."
+        target="_blank" class="floating-whatsapp" aria-label="Contacter JD-SHOP sur WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ======================================================================
+         JAVASCRIPT COMPLET : CATALOGUE, FILTRES, ANIMATIONS & WHATSAPP
+         ====================================================================== -->
+    <script>
+        /* ----------------------------------------------------------------------
+           1. BASE DE DONNÉES DES PRODUITS (IMAGES DANS LE DOSSIER imagesprojet/)
+           ---------------------------------------------------------------------- */
+        const WHATSAPP_NUMBER = "22577522182";
+
+        const products = [
+            {
+                id: 1,
+                name: "Intense Black - Special Edition",
+                category: "parfums",
+                categoryLabel: "Parfumerie",
+                price: 15000,
+                badge: "Best-Seller",
+                image: "imagesprojet/imgIntenseBlack.jfif",
+                cover: false,
+                description: "Eau de parfum 100ml aux notes boisées, ambrées et épicées. Un sillage profond et magnétique idéal pour les soirées à Abidjan."
+            },
+            {
+                id: 2,
+                name: "Hugo Boss - Bottled Night",
+                category: "parfums",
+                categoryLabel: "Parfumerie",
+                price: 15000,
+                badge: "Prestige",
+                image: "imagesprojet/imgHugoBoss.jfif",
+                cover: false,
+                description: "Fragrance masculine intense et séduisante (100ml) mêlant bouleau, cardamome et notes musquées boisées."
+            },
+            {
+                id: 3,
+                name: "Grand Boubou Tie-Dye Royal Violet & Bleu",
+                category: "mode",
+                categoryLabel: "Mode & Boubous",
+                price: 6000,
+                badge: "Création Exclusive",
+                image: "imagesprojet/imgRob1.jpeg",
+                cover: true,
+                description: "Magnifique boubou ample teint à la main aux motifs artistiques violet magenta et bleu roi. Tissu fluide, léger et prestigieux."
+            },
+            {
+                id: 4,
+                name: "Grand Boubou Artisanal Terre & Blanc",
+                category: "mode",
+                categoryLabel: "Mode & Boubous",
+                price: 6000,
+                badge: "Nouveauté",
+                image: "imagesprojet/imgRobe1.jpeg",
+                cover: true,
+                description: "Robe boubou traditionnelle aux motifs géométriques marron chocolat et blanc éclatant. Confort absolu et allure royale."
+            },
+            {
+                id: 5,
+                name: "Oniro - Eau de Parfum",
+                category: "parfums",
+                categoryLabel: "Parfumerie",
+                price: 14000,
+                badge: "Orientale",
+                image: "imagesprojet/imgOniro.jfif",
+                cover: false,
+                description: "Eau de parfum 50ml au flacon facetté raffiné. Des notes florales et orientales subtiles pour une signature unique."
+            },
+            {
+                id: 6,
+                name: "Poison - Eau de Perfume Noir",
+                category: "parfums",
+                categoryLabel: "Parfumerie",
+                price: 15000,
+                badge: "Intense",
+                image: "imagesprojet/imgPoison.jfif",
+                cover: false,
+                description: "Vaporisateur 100ml au design sculpté noir mat. Une fragrance envoûtante de caractère à tenue longue durée."
+            },
+            {
+                id: 7,
+                name: "Ceinture Homme Cuir Marron & Boucle Acier",
+                category: "accessoires",
+                categoryLabel: "Accessoires",
+                price: 4000,
+                badge: "Élégance Homme",
+                image: "imagesprojet/img9.jpeg",
+                cover: false,
+                description: "Ceinture en cuir texturé marron foncé dotée d'une boucle métallique chromée moderne. Idéale pour tenues habillées ou casual."
+            },
+            {
+                id: 8,
+                name: "Condy Crystal - Pousse Triple Action",
+                category: "soins",
+                categoryLabel: "Soins & Beauté",
+                price: 3000,
+                badge: "Éclat Peau",
+                image: "imagesprojet/imgPommade.jpeg",
+                cover: false,
+                description: "Exfoliant corporel naturel aux extraits végétaux pour purifier, adoucir et illuminerpour la  Pousse cheveux."
+            },
+            {
+                id: 9,
+                name: "Bien-être - L'Eau Parfumée des Familles",
+                category: "parfums",
+                categoryLabel: "Parfumerie",
+                price: 8000,
+                badge: "Fraîcheur",
+                image: "imagesprojet/imgEauParfumee.jfif",
+                cover: false,
+                description: "Aux notes délicates de mandarine, fleur de coton et musc blanc. Douceur et fraîcheur quotidienne pour toute la famille."
+            },
+            {
+                id: 10,
+                name: "Coffret Miniatures Fidèle Paris (5x5ml)",
+                category: "parfums",
+                categoryLabel: "Parfumerie",
+                price: 8000,
+                badge: "Format Sac",
+                image: "imagesprojet/imgFidele.jfif",
+                cover: false,
+                description: "Lot de 5 extraits de parfum concentrés pour femme. Format pratique à emporter partout dans votre sac à main."
+            },
+            {
+                id: 11,
+                name: "Eau de Cologne Camée - 500ml",
+                category: "parfums",
+                categoryLabel: "Parfumerie",
+                price: 8000,
+                badge: "Classique",
+                image: "imagesprojet/imgEaucamee.jpeg",
+                cover: false,
+                description: "Grande bouteille d'Eau de Cologne traditionnelle 500ml procurant une sensation immédiate de fraîcheur et de propreté."
+            },
+
+            {
+                id: 12,
+                name: "Ceinture Homme Cuir Noir & Boucle Automatique",
+                category: "accessoires",
+                categoryLabel: "Accessoires",
+                price: 4000,
+                badge: "Élégance Homme",
+                image: "imagesprojet/img14.jpeg",
+                cover: false,
+                description: "Ceinture homme en cuir noir lisse dotée d'une boucle automatique à clip moderne et épurée. Parfaite pour rehausser un costume, un pantalon de ville ou une tenue chic."
+            },
+            {
+                id: 13,
+                name: "Acqua di Giò Profondo Eau de Parfum - Giorgio Armani",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 15000,
+                badge: "Eau de Parfum",
+                image: "imagesprojet/imgAccuaDiGio.jfif",
+                cover: false,
+                description: "Eau de parfum fraîche et intense aux notes marines, aromatiques et boisées. Idéale pour un usage quotidien, en soirée ou par temps chaud."
+            },
+            {
+                id: 14,
+                name: "Tondeuse Sans Fil Wahl Cordless Super Taper",
+                category: "soins-beaute",
+                categoryLabel: "Soins & Beauté",
+                price: 9500,
+                badge: "Soins & Beauté",
+                image: "imagesprojet/imgTondeuse.jfif",
+                cover: false,
+                description: "Tondeuse professionnelle sans fil Wahl Cordless Super Taper de la gamme ProLithium Series. Conçue pour une coupe précise, fluide et autonome à domicile ou en salon."
+            },
+            {
+                id: 15,
+                name: "Y Eau de Parfum 100 ml - Yves Saint Laurent",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 14000,
+                badge: "Eau de Parfum",
+                image: "imagesprojet/imgYSL.jfif",
+                cover: false,
+                description: "Eau de parfum Yves Saint Laurent Y (100 ml / 3.3 fl.oz.) alliant fraîcheur aromatique, vivacité et profondeur boisée. Idéale au quotidien comme en soirée."
+            },
+            {
+                id: 16,
+                name: "Boubou Femme Tie & Dye Bleu & Orange",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 6000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgRobe5.jpeg",
+                cover: false,
+                description: "Grand boubou ample pour femme au motif tie & dye bleu roi, blanc et orange vif. Léger, fluide et confortable, idéal pour les sorties, cérémonies ou journées décontractées."
+            },
+            {
+                id: 17,
+                name: "Vanilla Voyage Eau de Parfum 25 ml - Maison Asrar",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 8000,
+                badge: "Eau de Parfum",
+                image: "imagesprojet/imgVanillaVoyage.jfif",
+                cover: false,
+                description: "Eau de parfum Maison Asrar Vanilla Voyage (25 ml / 0.85 fl.oz.) aux notes gourmandes et vanillées chaleureuses. Idéale pour un parfum doux et enveloppant au quotidien ou en soirée."
+            },
+            {
+                id: 18,
+                name: "Eros Eau de Toilette 50 ml - Versace",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 15000,
+                badge: "Eau de Toilette",
+                image: "imagesprojet/imgVersace.jfif",
+                cover: false,
+                description: "Eau de toilette Versace Eros (50 ml / 1.7 US fl.oz.) fraîche, dynamique et sensuelle, mêlant notes mentholées, citronnées et boisées. Idéale au quotidien comme en soirée."
+            },
+            {
+                id: 19,
+                name: "Grand Boubou Femme Tie & Dye Vert & Orange",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 6000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgRobe6.jpeg",
+                cover: false,
+                description: "Grand boubou long et fluide pour femme au motif tie & dye circulaire vert sapin, blanc et orange. Confortable et lumineux, idéal pour les cérémonies, sorties ou journées décontractées."
+            },
+            {
+                id: 20,
+                name: "Eau de Cologne Fraîche Verveine & Romarin - Bien-être L'Original",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 8000,
+                badge: "Eau de Cologne",
+                image: "imagesprojet/parfumEauCologne.jfif",
+                cover: false,
+                description: "Eau de cologne fraîche à la recette traditionnelle associant verveine et romarin. Légère et tonifiante, idéale pour une sensation de fraîcheur au quotidien."
+            },
+            {
+                id: 21,
+                name: "Claquettes Double Bride Marron & Boucles Métalliques",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 8000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgChaussure2.jpeg",
+                cover: false,
+                description: "Sandales claquettes marron à double bride dotées de boucles métalliques argentées et d'une semelle noire ergonomique confortable. Idéales pour un style décontracté et moderne au quotidien."
+            },
+            {
+                id: 22,
+                name: "Claquettes Double Bride Marron & Boucles Noires",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 8000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgChaussure10.jpeg",
+                cover: false,
+                description: "Sandales claquettes marron à double bride dotées de boucles métalliques noires et d'une semelle noire ergonomique confortable. Idéales pour un style décontracté et élégant au quotidien."
+            },
+            {
+                id: 23,
+                name: "Bleu de Chanel Eau de Parfum - Chanel",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 15000,
+                badge: "Eau de Parfum",
+                image: "imagesprojet/imgBleuChanel.jfif",
+                cover: false,
+                description: "Eau de parfum Bleu de Chanel au caractère aromatique et boisé profond et élégant. Idéale pour un usage quotidien, le bureau ou les soirées."
+            },
+            {
+                id: 24,
+                name: "Ceinture Homme Cuir Noir & Boucle Dorée Jnari Paul",
+                category: "accessoires",
+                categoryLabel: "Accessoires",
+                price: 4000,
+                badge: "Élégance Homme",
+                image: "imagesprojet/img13.jpeg",
+                cover: false,
+                description: "Ceinture homme en cuir noir lisse dotée d'une boucle automatique à finition dorée et noire siglée Jnari Paul. Idéale pour un costume, un pantalon habillé ou une tenue chic."
+            },
+            {
+                id: 25,
+                name: "Ceinture Homme Cuir Marron & Boucle Métallique",
+                category: "accessoires",
+                categoryLabel: "Accessoires",
+                price: 8000,
+                badge: "Élégance Homme",
+                image: "imagesprojet/img16.jpeg",
+                cover: false,
+                description: "Ceinture homme en cuir marron épais à finition naturelle dotée d'une boucle à ardillon métallique gris foncé. Idéale pour un jean, un chino ou une tenue casual chic."
+            },
+            {
+                id: 26,
+                name: "Azzure Aoud Eau de Parfum - French Avenue",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 15000,
+                badge: "Eau de Parfum",
+                image: "imagesprojet/imgAzzureAoud.jfif",
+                cover: false,
+                description: "Eau de parfum French Avenue Azzure Aoud aux notes fruitées et épicées de fruit de la passion, safran et rose, sur un cœur d'oud, patchouli et benjoin, et un fond cuiré, ambré et vanillé. Idéale pour les soirées et occasions spéciales."
+            },
+            {
+                id: 27,
+                name: "Eau de Cologne Douce Hypoallergénique - Babymed",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 8000,
+                badge: "Eau de Cologne",
+                image: "imagesprojet/imgBabyned.jpeg",
+                cover: false,
+                description: "Eau de cologne douce et agréable Babymed hypoallergénique, formulée pour rafraîchir délicatement les peaux sensibles et délicates. Idéale pour un usage quotidien."
+            },
+            {
+                id: 28,
+                name: "Ceinture Homme Réversible Cuir Marron & Noir",
+                category: "accessoires",
+                categoryLabel: "Accessoires",
+                price: 4000,
+                badge: "Élégance Homme",
+                image: "imagesprojet/imgCeinture1.webp",
+                cover: false,
+                description: "Ceinture homme réversible en cuir texturé marron foncé et noir avec boucle pivotante métallique gris fumé. Pratique et polyvalente, idéale pour s'adapter facilement à vos tenues habillées ou décontractées."
+            },
+            {
+                id: 29,
+                name: "Sandales Claquettes Noires Multi-Brides",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 8000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgChaussure1.jpeg",
+                cover: false,
+                description: "Sandales claquettes noires à triples brides réglables avec semelle ergonomique souple. Confortables et sobres, idéales pour un look décontracté ou estival au quotidien."
+            },
+            {
+                id: 30,
+                name: "Claquettes Double Bride Marron Foncé & Boucles Argentées",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 8000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgChaussure3.jpeg",
+                cover: false,
+                description: "Sandales claquettes marron foncé à double bride ornées de boucles métalliques argentées et montées sur une semelle noire ergonomique confortable. Idéales pour un style élégant et décontracté."
+            },
+            {
+                id: 31,
+                name: "Claquettes Double Bride Noires & Boucles Argentées",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 8000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgChaussure5.jpeg",
+                cover: false,
+                description: "Sandales claquettes noires à double bride ornées de boucles métalliques argentées et montées sur une semelle noire ergonomique confortable. Idéales pour un style chic et décontracté au quotidien."
+            },
+            {
+                id: 32,
+                name: "Claquettes Brides Croisées Beige & Boucle Métallique",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 8000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgChaussure7.jpeg",
+                cover: false,
+                description: "Sandales claquettes beige texturé à brides croisées ornées d'un détail métallique central et montées sur une semelle noire ergonomique confortable. Idéales pour un style chic et décontracté au quotidien."
+            },
+            {
+                id: 33,
+                name: "Grand Boubou Femme Tie & Dye Orange & Blanc",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 6000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgRobe2.jpeg",
+                cover: false,
+                description: "Grand boubou ample et fluide pour femme au motif tie & dye rayonnant orange et blanc. Léger et confortable, idéal pour les cérémonies, sorties ou journées décontractées."
+            },
+            {
+                id: 34,
+                name: "Grand Boubou Femme Tie & Dye Marron & Blanc",
+                category: "mode-boubous",
+                categoryLabel: "Mode & Boubous",
+                price: 6000,
+                badge: "Mode & Boubous",
+                image: "imagesprojet/imgRobe4.jpeg",
+                cover: false,
+                description: "Grand boubou long et ample pour femme au motif tie & dye rayonnant marron foncé, caramel et blanc. Léger et confortable, idéal pour les cérémonies, sorties ou journées décontractées."
+            },
+            {
+                id: 35,
+                name: "Sauvage Eau de Parfum - Dior",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 14000,
+                badge: "Eau de Parfum",
+                image: "imagesprojet/imgSauvageDior.jfif",
+                cover: false,
+                description: "Eau de parfum Dior Sauvage à la fraîcheur épicée et ambrée intense et magnétique. Idéale pour un usage quotidien, le bureau ou les soirées."
+            },
+            {
+                id: 36,
+                name: "Oud Wood Eau de Parfum 100 ml - Tom Ford",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 15000,
+                badge: "Eau de Parfum",
+                image: "imagesprojet/imgTomFord.jfif",
+                cover: false,
+                description: "Eau de parfum Tom Ford Oud Wood (100 ml) au caractère boisé, épicé et raffiné mêlant bois de oud, cardamome, bois de rose et fève tonka. Idéale pour les soirées et occasions élégantes."
+            },
+            {
+                id: 37,
+                name: "Adage Blush Eau de Parfum 90 ml - Sistelle Paris",
+                category: "parfums",
+                categoryLabel: "Parfums",
+                price: 20000,
+                badge: "Eau de Parfum",
+                image: "imagesprojet/imgBlush.webp",
+                cover: false,
+                description: "Eau de parfum féminine Sistelle Paris Adage Blush (90 ml / 3 fl.oz.) douce et délicate. Idéale pour un usage quotidien, les sorties ou les moments élégants."
+            },
+            {
+                id: 38,
+                name: "Ceinture Homme Cuir Marron & Boucle Acier",
+                category: "accessoires",
+                categoryLabel: "Accessoires",
+                price: 4000,
+                badge: "Élégance Homme",
+                image: "imagesprojet/img13.jpeg",
+                cover: false,
+                description: "Ceinture en cuir texturé marron foncé dotée d'une boucle métallique chromée moderne. Idéale pour tenues habillées ou casual."
+            },
+            {
+                id: 39,
+                name: "Ceinture Homme Réversible Cuir Marron & Noir",
+                category: "accessoires",
+                categoryLabel: "Accessoires",
+                price: 4000,
+                badge: "Élégance Homme",
+                image: "imagesprojet/imgCeinture1.webp",
+                cover: false,
+                description: "Ceinture homme réversible en cuir texturé marron foncé et noir avec boucle pivotante métallique gris fumé. Pratique et polyvalente, idéale pour s'adapter facilement à vos tenues habillées ou décontractées."
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        ];
+
+        /* ----------------------------------------------------------------------
+           2. ÉTAT DE L'APPLICATION & SÉLECTEURS DOM
+           ---------------------------------------------------------------------- */
+        let cart = JSON.parse(localStorage.getItem('jdshop_cart')) || [];
+        let currentFilter = 'all';
+        let currentSort = 'featured';
+        let currentSearch = '';
+        let activeModalProduct = null;
+
+        const productsGrid = document.getElementById('products-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const catCards = document.querySelectorAll('.cat-card');
+        const searchInput = document.getElementById('search-input');
+        const sortSelect = document.getElementById('sort-select');
+
+        /* Formater les prix en FCFA */
+        function formatFCFA(amount) {
+            return amount.toLocaleString('fr-FR') + ' FCFA';
+        }
+
+        /* ----------------------------------------------------------------------
+           3. RENDU DYNAMIQUE DU CATALOGUE (FILTRES + TRI + ANIMATIONS 3D)
+           ---------------------------------------------------------------------- */
+        function renderProducts() {
+            let filtered = products.filter(p => {
+                const matchCat = currentFilter === 'all' || p.category === currentFilter;
+                const matchSearch = p.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    p.description.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    p.categoryLabel.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            // Tri
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (currentSort === 'name-asc') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: var(--bg-card); border-radius: 24px; border: 1px dashed var(--border-gold);">
+                        <i class="fa-solid fa-box-open" style="font-size: 2.5rem; color: var(--gold-primary); margin-bottom: 14px;"></i>
+                        <h3 style="margin-bottom: 8px;">Aucun article trouvé</h3>
+                        <p style="color: var(--text-muted);">Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            productsGrid.innerHTML = filtered.map((product, index) => `
+                <article class="product-card reveal" style="transition-delay: ${(index % 4) * 90}ms;" data-id="${product.id}">
+                    <div class="product-img-box ${product.cover ? 'cover-mode' : ''}">
+                        <span class="product-badge">${product.badge}</span>
+                        <button class="quick-view-btn" onclick="openQuickView(${product.id})" title="Aperçu rapide">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <div class="product-cat-label">${product.categoryLabel}</div>
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-desc">${product.description}</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="product-price">${formatFCFA(product.price)}</span>
+                                <span class="stock-tag"><i class="fa-solid fa-circle-check"></i> En stock</span>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span>Panier</span>
+                                </button>
+                                <button class="btn-wa-direct" onclick="orderSingleWhatsApp(${product.id})">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                    <span>Commander</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            // Réactiver les animations au scroll et l'effet 3D Tilt sur les nouvelles cartes
+            observeScrollElements();
+            attach3DTilt();
+        }
+
+        /* Gestion des boutons de filtres et cartes catégories */
+        function setCategoryFilter(category) {
+            currentFilter = category;
+            filterBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === category);
+            });
+            catCards.forEach(card => {
+                card.classList.toggle('active', card.dataset.catTrigger === category);
+            });
+            renderProducts();
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => setCategoryFilter(btn.dataset.filter));
+        });
+
+        catCards.forEach(card => {
+            card.addEventListener('click', () => {
+                setCategoryFilter(card.dataset.catTrigger);
+                document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderProducts();
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderProducts();
+        });
+
+        /* ----------------------------------------------------------------------
+           4. GESTION DU PANIER & COMMANDE WHATSAPP (+225 77 52 21 82)
+           ---------------------------------------------------------------------- */
+        function saveCart() {
+            localStorage.setItem('jdshop_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            saveCart();
+            showToast(`"${product.name}" ajouté à votre panier`);
+
+            // Animation rebond sur le badge panier
+            const badge = document.getElementById('cart-count');
+            badge.classList.add('bump');
+            setTimeout(() => badge.classList.remove('bump'), 300);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const containerEl = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalQty;
+            totalEl.textContent = formatFCFA(totalAmount);
+
+            if (cart.length === 0) {
+                containerEl.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                        <i class="fa-solid fa-bag-shopping" style="font-size: 3rem; color: var(--gold-dark); margin-bottom: 16px;"></i>
+                        <p style="font-size: 1rem; color: var(--text-main); margin-bottom: 6px;">Votre panier est vide</p>
+                        <span style="font-size: 0.85rem;">Ajoutez des articles de la boutique JD-SHOP Plateau pour commander sur WhatsApp.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            containerEl.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <span>${formatFCFA(item.price * item.qty)}</span>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <strong style="font-size: 0.88rem; min-width: 18px; text-align: center;">${item.qty}</strong>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <button onclick="changeQty(${item.id}, -${item.qty})" style="background:transparent; border:none; color:#EF4444; cursor:pointer; font-size:1rem;" title="Supprimer">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        /* Commande directe d'un seul article sur WhatsApp */
+        function orderSingleWhatsApp(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            const message = `Bonjour *JD-SHOP (Le Plateau, Abidjan)* 👋,\n\nJe souhaite commander cet article :\n🛍️ *Produit :* ${p.name}\n🏷️ *Catégorie :* ${p.categoryLabel}\n💰 *Prix :* ${formatFCFA(p.price)}\n📦 *Quantité :* 1\n\nMerci de me confirmer la disponibilité et la livraison.`;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        /* Commande de tout le panier sur WhatsApp */
+        document.getElementById('checkout-whatsapp-btn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToast("Votre panier est vide !");
+                return;
+            }
+
+            const clientName = document.getElementById('client-name').value.trim() || "Client JD-SHOP";
+            const clientAddress = document.getElementById('client-address').value.trim() || "Abidjan (à préciser)";
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let itemsText = cart.map((item, idx) =>
+                `${idx + 1}. *${item.name}* (x${item.qty}) — ${formatFCFA(item.price * item.qty)}`
+            ).join('\n');
+
+            const fullMessage = `Bonjour *JD-SHOP (Le Plateau, Abidjan)* 👑,\n\nJe souhaite valider ma commande :\n\n👤 *Client :* ${clientName}\n📍 *Livraison :* ${clientAddress}\n\n🛒 *Détails du panier :*\n${itemsText}\n\n💵 *TOTAL À PAYER : ${formatFCFA(totalAmount)}*\n\nMerci pour votre retour rapide !`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMessage)}`;
+            window.open(url, '_blank');
+        });
+
+        /* ----------------------------------------------------------------------
+           5. OUVERTURE / FERMETURE PANIER, MODALE APERÇU & MENU MOBILE
+           ---------------------------------------------------------------------- */
+        const cartDrawer = document.getElementById('cart-drawer');
+        const drawerOverlay = document.getElementById('drawer-overlay');
+
+        function toggleCart(open) {
+            cartDrawer.classList.toggle('open', open);
+            drawerOverlay.classList.toggle('open', open);
+        }
+
+        document.getElementById('open-cart-btn').addEventListener('click', () => toggleCart(true));
+        document.getElementById('close-cart-btn').addEventListener('click', () => toggleCart(false));
+        drawerOverlay.addEventListener('click', () => toggleCart(false));
+
+        /* Aperçu rapide */
+        const quickModal = document.getElementById('quick-view-modal');
+        function openQuickView(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            activeModalProduct = p;
+
+            document.getElementById('modal-product-img').src = p.image;
+            document.getElementById('modal-product-cat').textContent = p.categoryLabel;
+            document.getElementById('modal-product-title').textContent = p.name;
+            document.getElementById('modal-product-desc').textContent = p.description;
+            document.getElementById('modal-product-price').textContent = formatFCFA(p.price);
+
+            quickModal.classList.add('open');
+        }
+
+        document.getElementById('close-modal-btn').addEventListener('click', () => quickModal.classList.remove('open'));
+        quickModal.addEventListener('click', (e) => {
+            if (e.target === quickModal) quickModal.classList.remove('open');
+        });
+
+        document.getElementById('modal-add-cart').addEventListener('click', () => {
+            if (activeModalProduct) {
+                addToCart(activeModalProduct.id);
+                quickModal.classList.remove('open');
+            }
+        });
+
+        document.getElementById('modal-order-wa').addEventListener('click', () => {
+            if (activeModalProduct) {
+                orderSingleWhatsApp(activeModalProduct.id);
+            }
+        });
+
+        /* Menu Mobile */
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        /* Toast Notification */
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        /* ----------------------------------------------------------------------
+           6. ANIMATIONS AVANCÉES : SCROLL REVEAL, PARALLAXE, 3D TILT & PARTICULES
+           ---------------------------------------------------------------------- */
+        // Préchargeur
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 650);
+        });
+
+        // Barre de progression & Navbar au scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('scroll-progress').style.width = progress + '%';
+
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', scrollTop > 50);
+        });
+
+        // IntersectionObserver pour animations fluides au scroll
+        function observeScrollElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        // Animation compteur numérique dans le Hero
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.dataset.target;
+                let current = 0;
+                const step = Math.ceil(target / 40);
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = current;
+                    }
+                }, 35);
+            });
+        }
+
+        // Effet inclinaison 3D (3D Tilt) au survol des cartes
+        function attach3DTilt() {
+            const cards = document.querySelectorAll('.product-card, #hero-tilt-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -6;
+                    const rotateY = ((x - centerX) / centerX) * 6;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+                });
+            });
+        }
+
+        // Poussière d'or animée (Canvas Particles)
+        function initGoldParticles() {
+            const canvas = document.getElementById('gold-particles');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < 55; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2.4 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: -Math.random() * 0.6 - 0.2,
+                    alpha: Math.random() * 0.7 + 0.2
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = '#F7E08B';
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /* Initialisation au démarrage */
+        renderProducts();
+        updateCartUI();
+        observeScrollElements();
+        animateCounters();
+        initGoldParticles();
+    </script>
+</body>
+
+</html>
