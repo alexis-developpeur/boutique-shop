@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Parcourez toute la collection JD-SHOP : parfums, mode, soins et accessoires.">
+    <title>Nos produits | JD-SHOP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/catalogue.css">
+</head>
+<body>
+    <div class="topbar"><i class="fa-solid fa-truck-fast"></i> Livraison rapide à Abidjan · Commande directe sur WhatsApp</div>
+    <header>
+        <a class="brand" href="index.html">JD<span>-SHOP</span></a>
+        <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Retour à l’accueil</a>
+    </header>
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> La collection JD-SHOP</span>
+            <h1>Révélez <span>votre éclat</span>, affirmez votre style.</h1>
+            <p>Parfums, mode, soins et accessoires : découvrez une sélection pensée pour vous accompagner avec élégance au quotidien.</p>
+            <div class="hero-actions">
+                <a class="hero-button" href="#catalogue">Explorer la collection <i class="fa-solid fa-arrow-right"></i></a>
+                <a class="hero-secondary" href="index.html"><i class="fa-solid fa-house"></i> Retour à l’accueil</a>
+            </div>
+            <div class="hero-highlights">
+                <span><i class="fa-solid fa-check"></i> Sélection de qualité</span>
+                <span><i class="fa-brands fa-whatsapp"></i> Commande simple</span>
+            </div>
+        </div>
+        <div class="hero-visual" id="hero-slider" role="region" aria-label="Sélection visuelle JD-SHOP" aria-roledescription="carrousel">
+            <div class="hero-slide is-active" aria-hidden="false">
+                <img src="imagesprojet/imgHero.webp" alt="Portraits illustrant la beauté et les soins de la collection JD-SHOP" fetchpriority="high">
+            </div>
+            <div class="hero-slide" aria-hidden="true">
+                <img src="imagesprojet/imgheroS.jpeg" alt="Gamme de soins PAW PAW disponible chez JD-SHOP" loading="lazy">
+            </div>
+            <div class="hero-note">
+                <span class="hero-note-icon"><i class="fa-solid fa-heart"></i></span>
+                <span>
+                    <strong>La beauté au quotidien</strong>
+                    <small>Découvrez nos essentiels</small>
+                </span>
+            </div>
+            <div class="hero-slider-controls" aria-label="Commandes du carrousel">
+                <button class="hero-slider-arrow" type="button" data-hero-step="-1" aria-label="Image précédente">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="hero-slider-dots">
+                    <button class="hero-slider-dot is-active" type="button" data-hero-slide="0" aria-label="Afficher l’image 1 sur 2" aria-current="true"></button>
+                    <button class="hero-slider-dot" type="button" data-hero-slide="1" aria-label="Afficher l’image 2 sur 2" aria-current="false"></button>
+                </div>
+                <button class="hero-slider-arrow" type="button" data-hero-step="1" aria-label="Image suivante">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    <main id="catalogue">
+        <div class="toolbar">
+            <div class="filters" id="filters" aria-label="Filtrer par catégorie"></div>
+            <div class="tools-right">
+                <input class="search" id="search" type="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit">
+                <select class="sort" id="sort" aria-label="Trier les produits">
+                    <option value="featured">En vedette</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="name-asc">Nom A à Z</option>
+                </select>
+            </div>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="grid" id="products-grid"></div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a class="brand footer-brand" href="index.html">
+                    <span class="brand-emblem">JD</span>
+                    <span class="brand-info">
+                        <span class="brand-name">JD-SHOP</span>
+                        <span class="brand-location">Le Plateau • Abidjan</span>
+                    </span>
+                </a>
+                <p class="footer-description">
+                    Votre destination référence pour la parfumerie, la mode africaine élégante, les soins corporels et
+                    les accessoires de style en Côte d'Ivoire.
+                </p>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Navigation</h2>
+                <ul class="footer-links">
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="index.html#categories">Catégories</a></li>
+                    <li><a href="produit.html">Catalogue complet</a></li>
+                    <li><a href="index.html#boutique">Boutique Le Plateau</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Service client</h2>
+                <p class="footer-contact">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Le Plateau, Abidjan, Côte d'Ivoire
+                </p>
+                <p class="footer-contact footer-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    +225 77 52 21 82
+                </p>
+                <a class="footer-order-link" href="https://wa.me/22577522182" target="_blank" rel="noopener noreferrer">
+                    Commander sur WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 JD-SHOP Abidjan Plateau. Tous droits réservés.</span>
+            <span>Paiement sécurisé à la livraison • Côte d'Ivoire 🇨🇮</span>
+        </div>
+    </footer>
+
+    <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel">
+            <button class="close" type="button" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-image"><img id="modal-image" src="" alt=""></div>
+            <div class="modal-content">
+                <span class="category" id="modal-category"></span>
+                <h2 id="modal-title"></h2>
+                <p id="modal-description"></p>
+                <div class="price" id="modal-price"></div>
+                <div class="modal-actions">
+                    <button class="action add-cart" id="modal-cart"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button>
+                    <button class="action order" id="modal-order"><i class="fa-brands fa-whatsapp"></i> Commander</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="products.js"></script>
+    <script>
+        const products = window.JDSHOP_PRODUCTS;
+        const whatsappNumber = '22577522182';
+        const categoryLabels = {
+            all: 'Tous les produits',
+            parfums: 'Parfumerie',
+            mode: 'Mode & Boubous',
+            soins: 'Soins & Beauté',
+            accessoires: 'Accessoires'
+        };
+        const categoryAliases = {
+            'parfums-fragrances': 'parfums',
+            'soins-beaute': 'soins'
+        };
+        let activeCategory = 'all';
+        let activeProduct = null;
+        let toastTimer;
+        const grid = document.getElementById('products-grid');
+        const modal = document.getElementById('product-modal');
+        const searchInput = document.getElementById('search');
+        const sortSelect = document.getElementById('sort');
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function formatPrice(price) {
+            return price.toLocaleString('fr-FR') + ' FCFA';
+        }
+
+        function normalizedCategory(product) {
+            return categoryAliases[product.category] || product.category;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        function makeOrderLink(product) {
+            const message = `Bonjour JD-SHOP, je souhaite commander : ${product.name} (${formatPrice(product.price)}).`;
+            return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        }
+
+        function addToCart(product) {
+            const cart = JSON.parse(localStorage.getItem('jdshop_cart') || '[]');
+            const existing = cart.find(item => item.id === product.id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            localStorage.setItem('jdshop_cart', JSON.stringify(cart));
+            showToast(`${product.name} ajouté au panier`);
+        }
+
+        function openProduct(productId) {
+            activeProduct = products.find(product => product.id === Number(productId));
+            if (!activeProduct) return;
+            document.getElementById('modal-image').src = activeProduct.image;
+            document.getElementById('modal-image').alt = activeProduct.name;
+            document.getElementById('modal-category').textContent = activeProduct.categoryLabel;
+            document.getElementById('modal-title').textContent = activeProduct.name;
+            document.getElementById('modal-description').textContent = activeProduct.description;
+            document.getElementById('modal-price').textContent = formatPrice(activeProduct.price);
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            document.querySelector('.close').focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function renderFilters() {
+            const filters = document.getElementById('filters');
+            filters.innerHTML = Object.entries(categoryLabels).map(([category, label]) => `
+                <button class="filter-button${category === activeCategory ? ' active' : ''}" type="button" data-category="${category}">
+                    ${escapeHTML(label)}
+                </button>
+            `).join('');
+        }
+
+        let revealObserver;
+
+        function observeCards() {
+            if (!('IntersectionObserver' in window)) {
+                document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+                return;
+            }
+            if (!revealObserver) {
+                revealObserver = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+            }
+            document.querySelectorAll('.reveal:not(.visible)').forEach(element => revealObserver.observe(element));
+        }
+
+        function renderProducts() {
+            const query = searchInput.value.trim().toLocaleLowerCase('fr');
+            let visibleProducts = products.filter(product => {
+                const matchesCategory = activeCategory === 'all' || normalizedCategory(product) === activeCategory;
+                const searchableText = `${product.name} ${product.categoryLabel} ${product.description}`.toLocaleLowerCase('fr');
+                return matchesCategory && searchableText.includes(query);
+            });
+
+            if (sortSelect.value === 'price-asc') visibleProducts.sort((a, b) => a.price - b.price);
+            if (sortSelect.value === 'price-desc') visibleProducts.sort((a, b) => b.price - a.price);
+            if (sortSelect.value === 'name-asc') visibleProducts.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+
+            document.getElementById('result-count').textContent = `${visibleProducts.length} produit${visibleProducts.length > 1 ? 's' : ''}`;
+            if (!visibleProducts.length) {
+                grid.innerHTML = '<div class="empty"><i class="fa-solid fa-magnifying-glass"></i><p>Aucun produit ne correspond à votre recherche.</p></div>';
+                return;
+            }
+
+            grid.innerHTML = visibleProducts.map((product, index) => `
+                <article class="card reveal">
+                    <button class="card-image${product.cover ? ' cover' : ''}" type="button" data-open="${product.id}" aria-label="Voir les détails de ${escapeHTML(product.name)}">
+                        <span class="badge">${escapeHTML(product.badge)}</span>
+                        <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+                    </button>
+                    <div class="card-content">
+                        <p class="category">${escapeHTML(product.categoryLabel)}</p>
+                        <h2>${escapeHTML(product.name)}</h2>
+                        <div class="card-price-row">
+                            <p class="price">${formatPrice(product.price)}</p>
+                            <span class="stock-tag"><i class="fa-solid fa-circle-check"></i> En stock</span>
+                        </div>
+                        <div class="actions">
+                            <button class="action add-cart" type="button" data-cart="${product.id}"><i class="fa-solid fa-cart-plus"></i> Panier</button>
+                            <a class="action order" href="${makeOrderLink(product)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Commander</a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            observeCards();
+        }
+
+        grid.addEventListener('click', event => {
+            const imageButton = event.target.closest('[data-open]');
+            const cartButton = event.target.closest('[data-cart]');
+            if (imageButton) openProduct(imageButton.dataset.open);
+            if (cartButton) {
+                const product = products.find(item => item.id === Number(cartButton.dataset.cart));
+                if (product) addToCart(product);
+            }
+        });
+
+        document.getElementById('filters').addEventListener('click', event => {
+            const button = event.target.closest('[data-category]');
+            if (!button) return;
+            activeCategory = button.dataset.category;
+            renderFilters();
+            renderProducts();
+        });
+
+        document.querySelector('.close').addEventListener('click', closeModal);
+        modal.addEventListener('click', event => {
+            if (event.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+        document.getElementById('modal-cart').addEventListener('click', () => {
+            if (activeProduct) addToCart(activeProduct);
+        });
+        document.getElementById('modal-order').addEventListener('click', () => {
+            if (activeProduct) window.open(makeOrderLink(activeProduct), '_blank', 'noopener');
+        });
+        searchInput.addEventListener('input', renderProducts);
+        sortSelect.addEventListener('change', renderProducts);
+
+        const heroSlider = document.getElementById('hero-slider');
+        const heroSlides = [...heroSlider.querySelectorAll('.hero-slide')];
+        const heroSlideDots = [...heroSlider.querySelectorAll('.hero-slider-dot')];
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let currentHeroSlide = 0;
+        let heroSlideTimer;
+
+        function showHeroSlide(index) {
+            currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
+            heroSlides.forEach((slide, slideIndex) => {
+                const isActive = slideIndex === currentHeroSlide;
+                slide.classList.toggle('is-active', isActive);
+                slide.setAttribute('aria-hidden', String(!isActive));
+                heroSlideDots[slideIndex].classList.toggle('is-active', isActive);
+                heroSlideDots[slideIndex].setAttribute('aria-current', String(isActive));
+            });
+        }
+
+        function stopHeroAutoPlay() {
+            window.clearInterval(heroSlideTimer);
+        }
+
+        function startHeroAutoPlay() {
+            stopHeroAutoPlay();
+            if (reduceMotion || heroSlides.length < 2) return;
+            heroSlideTimer = window.setInterval(() => {
+                showHeroSlide(currentHeroSlide + 1);
+            }, 5000);
+        }
+
+        heroSlider.querySelectorAll('[data-hero-step]').forEach(button => {
+            button.addEventListener('click', () => {
+                showHeroSlide(currentHeroSlide + Number(button.dataset.heroStep));
+                startHeroAutoPlay();
+            });
+        });
+
+        heroSlideDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showHeroSlide(index);
+                startHeroAutoPlay();
+            });
+        });
+
+        heroSlider.addEventListener('mouseenter', stopHeroAutoPlay);
+        heroSlider.addEventListener('mouseleave', startHeroAutoPlay);
+        heroSlider.addEventListener('focusin', stopHeroAutoPlay);
+        heroSlider.addEventListener('focusout', event => {
+            if (!heroSlider.contains(event.relatedTarget)) startHeroAutoPlay();
+        });
+        startHeroAutoPlay();
+
+        renderFilters();
+        renderProducts();
+    </script>
+</body>
+</html>
